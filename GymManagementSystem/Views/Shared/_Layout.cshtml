@@ -1,0 +1,177 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - Route Gym</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet" />
+
+    <link rel="stylesheet"
+          href="~/assets/bootstrap-icons/font/bootstrap-icons.min.css" />
+
+    <link rel="stylesheet" href="~/assets/css/route.css" />
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-logo">
+                    <i class="bi bi-activity"></i>
+                </div>
+
+                <div class="brand-text">
+                    <h2>ROUTE GYM</h2>
+                    <span>MANAGEMENT SYSTEM</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <div class="nav-group">
+                    <div class="nav-label">MAIN MENU</div>
+
+                    <a class="nav-link-r"
+                       asp-controller="Home"
+                       asp-action="Index">
+
+                        <i class="bi bi-grid"></i>
+                        Dashboard
+                    </a>
+                </div>
+
+                <div class="nav-group">
+                    <div class="nav-label">PEOPLE</div>
+
+                    <a class="nav-link-r"
+                       asp-controller="Member"
+                       asp-action="Index">
+
+                        <i class="bi bi-people"></i>
+                        Members
+                    </a>
+
+                    <a class="nav-link-r"
+                       asp-controller="Trainer"
+                       asp-action="Index">
+
+                        <i class="bi bi-person-badge"></i>
+                        Trainers
+                    </a>
+                </div>
+
+                <div class="nav-group">
+                    <div class="nav-label">MANAGEMENT</div>
+
+                    <a class="nav-link-r"
+                       asp-controller="Plan"
+                       asp-action="Index">
+
+                        <i class="bi bi-tags"></i>
+                        Plans
+                    </a>
+
+                    <a class="nav-link-r"
+                       asp-controller="Membership"
+                       asp-action="Index">
+
+                        <i class="bi bi-card-checklist"></i>
+                        Memberships
+                    </a>
+
+                    <a class="nav-link-r"
+                       asp-controller="Session"
+                       asp-action="Index">
+
+                        <i class="bi bi-calendar-event"></i>
+                        Sessions
+                    </a>
+                </div>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-footer-content">
+                    <i class="bi bi-shield-check"></i>
+
+                    <div>
+                        <strong>Route Gym</strong>
+                        <span>Management System</span>
+                    </div>
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- Sidebar Overlay -->
+        <div class="sidebar-scrim" data-nav-scrim></div>
+
+        <!-- Main Content -->
+        <div class="main">
+
+            <!-- Topbar -->
+            <header class="topbar">
+
+                <button class="burger"
+                        type="button"
+                        data-nav-toggle
+                        aria-label="Open menu">
+
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <div class="crumbs">
+                    <a asp-controller="Home" asp-action="Index">
+                        <i class="bi bi-house-door"></i>
+                    </a>
+
+                    <span class="sep">/</span>
+
+                    <span class="current-page">
+                        @ViewData["Title"]
+                    </span>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="date-chip">
+                        <i class="bi bi-calendar3"></i>
+
+                        @DateTime.Now.ToString("dddd, dd MMM yyyy")
+                    </div>
+                </div>
+
+            </header>
+
+            <!-- Page Content -->
+            <main class="content">
+                @RenderBody()
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/assets/js/site.js"></script>
+
+    @await RenderSectionAsync("JSValidation", required: false)
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>
